@@ -1,0 +1,13 @@
+body #toasts{position:fixed;inset:calc(12px + env(safe-area-inset-top,0px)) 0 auto;margin:0 auto;width:min(400px,calc(100vw - 24px));height:auto;padding:0;border:0;background:none;overflow:visible;display:grid;gap:8px;z-index:110;pointer-events:none}
+.tfn{pointer-events:auto;position:relative;overflow:hidden;display:flex;gap:12px;align-items:flex-start;padding:12px 14px 15px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0002;animation:tfn-in .35s cubic-bezier(.2,.9,.3,1.2)}
+.tfn.out{animation:tfn-out .25s ease-in forwards}
+.tfn-i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;flex:none;background:var(--soft)}
+.tfn-i img{width:28px;height:29px;object-fit:contain}
+.tfn-t{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.45}.tfn-t b{display:block}.tfn-t span{font-size:14px;color:var(--muted)}
+.tfn button{border:0;background:none;color:var(--muted);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.tfn u{position:absolute;width:0;height:0;visibility:hidden;animation:tfn-time linear forwards} /* invisible: only times the dismissal */
+.tfn:hover u,.tfn:focus-within u{animation-play-state:paused}
+@keyframes tfn-in{from{opacity:0;transform:translateY(-24px) scale(.96)}}
+@keyframes tfn-out{to{opacity:0;transform:translateY(-16px) scale(.96)}}
+@keyframes tfn-time{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.tfn,.tfn.out{animation-duration:.01s}}
